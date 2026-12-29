@@ -32,3 +32,10 @@ The SQL file provides SQLite examples for the latest snapshot, year-over-year ch
 
 ## Limitations
 The industry is broader than nursing or healthcare occupations. The series are unadjusted for seasonality, and some observations are suppressed or missing; quality flags should be reviewed before use. The score is a relative screening tool, not a prediction of recruitment success. The forecast repeats the same quarter from the previous year and does not quantify uncertainty.
+## Power Query workbook
+
+Healthcare_Workforce_PowerQuery.xlsx adds the JVWS_NAICS62 query, loaded to PQ_Long_Data. It filters the official CSV to Canada and the ten provinces, NAICS 62, and 2021Q1-2026Q3, retaining source status fields. The initial load and refresh both returned 1,012 rows.
+
+The query points to a local extracted 14100442.csv. Download the official ZIP, extract the CSV, and repoint the Source step in Power Query before refreshing on another computer. The end-date filter is fixed at 2026Q3; adjust it for later releases.
+
+The other sheets in this workbook are static notebook exports and do not recalculate when the query refreshes. The static workbook mentioned above is Healthcare_Workforce_Analysis.xlsx; the PBIX uses that export, not the query output. Re-run the notebook to regenerate the analysis.
